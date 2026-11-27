@@ -71,10 +71,20 @@ enum class PullMode {
   PullUp,
 };
 
+enum class InterruptTiming {
+  Changing,
+  Falling,
+  Rising,
+};
+
 class InputPin : public Pin {
 public:
   InputPin(pin_number_t pin_number);
+  InputPin(pin_number_t pin_number);
+
   void init(PullMode pull);
+  void init(PullMode pull, void (*isr)(), InterruptTiming timing);
+
   bool is_high();
   bool is_low();
   Digital get_state();
