@@ -142,20 +142,20 @@ void InputPin::init(PullMode pull, void (*isr)(), InterruptTiming timing) {
   if (this->is_initialized) {
     AKAGANE_WARN("InputPin GPIO%d already initialized. ISR wasn`t attached.", this->pin_number);
     return;
-  } // init(pinmode pull)に渡すためis_initializedは更新しない
-
-  int mode;
-  switch (timing) {
-  case InterruptTiming::Changing:
-    mode = CHANGE;
-    break;
-  case InterruptTiming::Falling:
-    mode = FALLING;
-    break;
-  case InterruptTiming::Rising:
-    mode = RISING;
-    break;
   }
+
+  // init(pinmode pull)に渡すためis_initializedは更新しない
+
+  const int mode = [=]() {
+    switch (timing) {
+    case InterruptTiming::Changing:
+      return CHANGE;
+    case InterruptTiming::Falling:
+      return FALLING;
+    case InterruptTiming::Rising:
+      return RISING;
+    }
+  }();
 
   attachInterrupt(this->pin_number, isr, mode);
 
