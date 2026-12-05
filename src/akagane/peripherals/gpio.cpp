@@ -154,6 +154,8 @@ void InputPin::init(PullMode pull, void (*isr)(), InterruptTiming timing) {
       return FALLING;
     case InterruptTiming::Rising:
       return RISING;
+    default:
+      return 0;
     }
   }();
 

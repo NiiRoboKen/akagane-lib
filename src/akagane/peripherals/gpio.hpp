@@ -80,7 +80,6 @@ enum class InterruptTiming {
 class InputPin : public Pin {
 public:
   InputPin(pin_number_t pin_number);
-  InputPin(pin_number_t pin_number);
 
   void init(PullMode pull);
   void init(PullMode pull, void (*isr)(), InterruptTiming timing);
