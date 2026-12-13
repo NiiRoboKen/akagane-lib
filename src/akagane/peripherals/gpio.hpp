@@ -10,7 +10,7 @@ using pin_number_t = uint8_t;
 class Pin {
 public:
   Pin(pin_number_t pin_number);
-  inline uint8_t get_pin_number() const;
+  inline uint8_t get_pin_number() const { return this->pin_number; };
 
 protected:
   pin_number_t pin_number;
