@@ -2,10 +2,7 @@
 
 #include "pcnt_encoder.hpp"
 
-void Akagane::PCNTEncoder::init(const Pin& a, const Pin& b, bool inverted) {
-  const pin_number_t a_pin = a.get_pin_number();
-  const pin_number_t b_pin = b.get_pin_number();
-
+void Akagane::PCNTEncoder::init(pin_number_t a_pin, pin_number_t b_pin, bool inverted) {
   // init unit
   const pcnt_unit_config_t unit_conf = {
       .low_limit = INT16_MIN,

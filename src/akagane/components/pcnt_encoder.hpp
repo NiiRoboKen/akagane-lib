@@ -10,7 +10,7 @@ class PCNTEncoder : public IIncrementalEncoder {
 public:
   PCNTEncoder() = default;
 
-  void init(const Pin& a, const Pin& b, bool inverted = false);
+  void init(pin_number_t a_pin, pin_number_t b_pin, bool inverted = false);
   int16_t read() override;
   void clear() override;
 
