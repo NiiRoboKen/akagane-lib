@@ -14,7 +14,7 @@ ak::InputPin encoder_x_pin(PIN_X);
 void setup() {
   Serial.begin(9600);
 
-  encoder.init(ak::Pin(PIN_A), ak::Pin(PIN_B), true);
+  encoder.init(PIN_A, PIN_B, true);
   encoder_x_pin.init(
       ak::PullMode::None, []() { encoder.clear(); },
       ak::InterruptTiming::Rising);
