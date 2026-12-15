@@ -1,12 +1,13 @@
 #if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
 
 #include "pcnt_encoder.hpp"
+#include "../types/numeric.hpp"
 
 void Akagane::PCNTEncoder::init(pin_number_t a_pin, pin_number_t b_pin, bool inverted) {
   // init unit
   const pcnt_unit_config_t unit_conf = {
-      .low_limit = INT16_MIN,
-      .high_limit = INT16_MAX,
+      .low_limit = TypeInfo<uint16_t>::MAX,
+      .high_limit = TypeInfo<uint16_t>::MIN,
   };
   ESP_ERROR_CHECK(pcnt_new_unit(&unit_conf, &this->pcnt_unit));
 
