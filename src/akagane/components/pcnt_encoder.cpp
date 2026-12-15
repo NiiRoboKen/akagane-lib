@@ -12,8 +12,8 @@ void Akagane::PCNTEncoder::init(pin_number_t a_pin, pin_number_t b_pin, bool inv
 
   // init unit
   const pcnt_unit_config_t unit_conf = {
-      .low_limit = TypeInfo<uint16_t>::MIN,
-      .high_limit = TypeInfo<uint16_t>::MAX,
+      .low_limit = TypeInfo<int16_t>::MIN,
+      .high_limit = TypeInfo<int16_t>::MAX,
   };
   ESP_ERROR_CHECK(pcnt_new_unit(&unit_conf, &this->pcnt_unit));
 
