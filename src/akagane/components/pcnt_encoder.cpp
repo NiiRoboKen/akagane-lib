@@ -34,8 +34,8 @@ void Akagane::PCNTEncoder::init(pin_number_t a_pin, pin_number_t b_pin, bool inv
 
   // init channel b
   const pcnt_chan_config_t ch_b_conf = {
-      .edge_gpio_num = a_pin,
-      .level_gpio_num = b_pin,
+      .edge_gpio_num = b_pin,
+      .level_gpio_num = a_pin,
   };
   pcnt_channel_handle_t pcnt_ch_b = nullptr;
   ESP_ERROR_CHECK(pcnt_new_channel(this->pcnt_unit, &ch_b_conf, &pcnt_ch_b));
