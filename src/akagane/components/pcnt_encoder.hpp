@@ -11,7 +11,7 @@ interface IIncrementalEncoder {
   virtual void clear();
 };
 
-class PCNTEncoder : IIncrementalEncoder {
+class PCNTEncoder : public IIncrementalEncoder {
 public:
   PCNTEncoder() = default;
 
