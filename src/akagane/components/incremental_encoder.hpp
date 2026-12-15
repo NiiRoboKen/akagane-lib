@@ -4,8 +4,8 @@
 namespace Akagane {
 
 interface IIncrementalEncoder {
-  virtual int16_t read();
-  virtual void clear();
+  virtual int16_t read() = 0;
+  virtual void clear() = 0;
 };
 
 } // namespace Akagane
