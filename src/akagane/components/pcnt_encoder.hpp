@@ -1,15 +1,10 @@
 #if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
 
 #include "../peripherals/gpio.hpp"
-#include "../utils/macro.hpp"
+#include "incremental_encoder.hpp"
 #include <driver/pulse_cnt.h>
 
 namespace Akagane {
-
-interface IIncrementalEncoder {
-  virtual int16_t read();
-  virtual void clear();
-};
 
 class PCNTEncoder : public IIncrementalEncoder {
 public:
