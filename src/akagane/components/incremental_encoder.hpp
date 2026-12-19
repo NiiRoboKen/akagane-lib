@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../utils/macro.hpp"
 #include <cstdint>
 

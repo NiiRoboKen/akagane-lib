@@ -1,3 +1,4 @@
+#pragma once
 #if defined(ARDUINO) && defined(ARDUINO_ARCH_ESP32)
 
 #include "../peripherals/gpio.hpp"
