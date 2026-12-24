@@ -17,6 +17,7 @@ constexpr Dir operator!(Dir dir) {
 
 interface IMotor {
   virtual void run(Dir dir, uint16_t value) = 0;
+  inline void stop() { this->run(Dir::CW, 0); }
 };
 
 class CytronMD : public IMotor {
